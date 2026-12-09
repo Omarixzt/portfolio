@@ -1,177 +1,750 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Omar Khateeb - Software Engineer Portfolio">
-    <title>Omar Khateeb | Software Engineer</title>
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💻</text></svg>">
-    
+    <meta name="description"
+        content="Omar Khateeb — software engineer building desktop systems, mobile apps, and web tools.">
+    <title>Omar Khateeb — Software Engineer</title>
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-    
-    <script src="https://unpkg.com/lucide@0.292.0"></script>
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
-    <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
-
-    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0b9b44bfa338419194d7be4cbf05086e"}'></script>
-
 </head>
-<body>
 
-    <canvas id="bg-canvas"></canvas>
+<body class="theme-sand">
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <div class="custom-cursor" id="custom-cursor" aria-hidden="true"></div>
 
-    <div class="side-glow left-glow"></div>
-    <div class="side-glow right-glow"></div>
-
-    <header>
-        <nav>
-            <a href="#home" class="logo">
-                <span>_</span>OMAR
+    <header class="site-header" id="site-header">
+        <nav class="container site-nav" aria-label="Main navigation">
+            <a href="#hero" class="nav-brand" id="nav-brand" aria-label="Omar Khateeb — back to top">
+                <span class="nav-avatar-slot" id="nav-avatar-slot" aria-hidden="true"></span>
             </a>
-
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
+            <ul class="nav-list">
+                <li><a href="#work" class="nav-link">Work</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
             </ul>
-
-            <div class="menu-toggle" aria-label="Toggle Menu">
-                <i data-lucide="menu"></i>
-            </div>
         </nav>
     </header>
 
-    <section id="home" class="hero">
-    <div class="hero-container">
-        <div class="hero-text">
-            <h1>Hi, I'm <span style="color: var(--accent);">Omar Khateeb</span></h1>
-            <span class="typing-text"></span>
-            <p>Specialized in developing efficient Desktop Systems, Mobile Solutions, and Modern Web Applications.</p>
-            
-            <div class="hero-socials">
-                <a href="https://github.com/Omarixzt" target="_blank" aria-label="GitHub Profile"><i data-lucide="github"></i></a>
-                <a href="https://www.linkedin.com/in/omarkhateeb7" target="_blank" aria-label="LinkedIn Profile"><i data-lucide="linkedin"></i></a>
-                <a href="https://www.instagram.com/0vvar_" target="_blank" aria-label="Instagram Profile"><i data-lucide="instagram"></i></a>
-                <a href="mailto:omarizxt@gmail.com" aria-label="Send Email"><i data-lucide="mail"></i></a>
-            </div>
-            <a href="#contact" class="btn">Hire Me</a>
-        </div>
-
-        <div class="hero-image-wrapper">
-            <img src="./assets/omar-cutout.png" alt="Omar Khateeb" class="dev-img">
-            
-            <div class="glow-circle"></div>
-            <div class="code-bracket">{ }</div>
-        </div>
-    </div>
-</section>
-
-    <section id="about">
-        <div class="section-header">
-            <h2>
-                About Me
-                <span class="top-border"></span>
-                <span class="left-border"></span>
-            </h2>
-        </div>
-        <div class="about-grid">
-            <div class="about-text">
-                <p>I am a passionate Software Engineer dedicated to building modern Web Applications and efficient Mobile Solutions. My focus is on developing high-performance platforms, from interactive analytics dashboards to responsive SaaS landing pages.</p>
-                <p>I enjoy solving complex technical challenges, whether it's optimizing database architecture, implementing clean state management logic, or crafting seamless user experiences across all devices.</p>
-                <div class="about-stats">
-                    <div class="stat-item">
-                        <h3>3+</h3>
-                        <p>Years Coding</p>
+    <main id="main">
+        <!-- 2. HERO -->
+        <section id="hero" class="hero" data-bg="sand">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <h1 class="hero-title" id="hero-title" aria-label="Omar Khateeb">Omar Khateeb</h1>
+                    <p class="hero-lead">I build desktop systems, mobile apps, and web software made for real daily
+                        work.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="pill-btn pill-btn--cobalt">Hire me</a>
+                        <a href="#work" class="pill-btn pill-btn--sand">See my work</a>
                     </div>
-                    <div class="stat-item">
-                        <h3>10+</h3>
-                        <p>Projects Built</p>
+                </div>
+
+                <div class="hero-visual">
+                    <div class="avatar-backdrop" id="avatar-backdrop">
+                        <svg class="avatar-blob" id="avatar-blob" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+                            <path
+                                d="M111 10C143 10 164 26 184 48C203 69 211 97 205 127C199 156 177 183 148 197C119 211 84 210 56 193C29 177 11 146 12 113C13 80 30 48 56 29C76 15 91 10 111 10Z"
+                                stroke="currentColor" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+                        </svg>
+                        <div class="avatar-circle" id="avatar-circle" aria-hidden="true"></div>
+                        <div class="avatar-dock" id="avatar-dock">
+                            <button type="button" class="avatar-btn" id="avatar-btn"
+                                aria-label="Omar pixel-art avatar. Click to replay sunglasses drop.">
+                                <div class="speech-bubble" id="speech-bubble" aria-live="polite">zero bugs. mostly.</div>
+                                <div class="avatar-tilt" id="avatar-tilt">
+                                    <div class="avatar-svg" id="avatar-svg" role="img"
+                                        aria-label="Pixel-art portrait of Omar wearing a cobalt hoodie and sunglasses">
+                                    </div>
+                                </div>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
-            
-            <div class="code-block">
-                <span style="color: #c678dd;">const</span> <span style="color: #e5c07b;">engineer</span> = {<br>
-                &nbsp;&nbsp;<span style="color: #e06c75;">name</span>: <span style="color: #98c379;">"Omar Khateeb"</span>,<br>
-                &nbsp;&nbsp;<span style="color: #e06c75;">role</span>: <span style="color: #98c379;">"Software Engineer"</span>,<br>
-                &nbsp;&nbsp;<span style="color: #e06c75;">status</span>: <span style="color: #98c379;">"ready for work"</span>,<br>
-                &nbsp;&nbsp;<span style="color: #e06c75;">coffee</span>: <span style="color: #98c379;">true</span><br>
-                };
+        </section>
+
+        <!-- 3. YELLOW TAPE MARQUEE -->
+        <div class="tape-wrap" aria-label="Software formats">
+            <div class="tape-strip">
+                <div class="tape-track">
+                    <div class="tape-group">
+                        <span>Desktop software</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Mobile apps</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Web tools</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Backend systems</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Automation</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Desktop software</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Mobile apps</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Web tools</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Backend systems</span><span class="tape-sep" aria-hidden="true">•</span>
+                        <span>Automation</span><span class="tape-sep" aria-hidden="true">•</span>
+                    </div>
+                    <div class="tape-group" aria-hidden="true">
+                        <span>Desktop software</span><span class="tape-sep">•</span>
+                        <span>Mobile apps</span><span class="tape-sep">•</span>
+                        <span>Web tools</span><span class="tape-sep">•</span>
+                        <span>Backend systems</span><span class="tape-sep">•</span>
+                        <span>Automation</span><span class="tape-sep">•</span>
+                        <span>Desktop software</span><span class="tape-sep">•</span>
+                        <span>Mobile apps</span><span class="tape-sep">•</span>
+                        <span>Web tools</span><span class="tape-sep">•</span>
+                        <span>Backend systems</span><span class="tape-sep">•</span>
+                        <span>Automation</span><span class="tape-sep">•</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
 
-    <section id="skills">
-        <div class="section-header">
-            <h2>
-                Technical Skills
-                <span class="top-border"></span>
-                <span class="left-border"></span>
-            </h2>
-        </div>
-        <div class="skills-container">
-            <div class="skill-tag"><i data-lucide="code-2"></i> JavaScript</div>
-            <div class="skill-tag"><i data-lucide="server"></i> Node.js</div>
-            <div class="skill-tag"><i data-lucide="smartphone"></i> Flutter & Dart</div>
-            <div class="skill-tag"><i data-lucide="database"></i> SQL & Databases</div>
-            <div class="skill-tag"><i data-lucide="git-branch"></i> Git & GitHub</div>
-            <div class="skill-tag"><i data-lucide="coffee"></i> Java</div>
-            <div class="skill-tag"><i data-lucide="wrench"></i> Code Refactoring</div>
-            <div class="skill-tag"><i data-lucide="layers"></i> System Analysis</div>
-        </div>
-    </section>
+        <!-- 4. WORK -->
+        <section id="work" class="section-block" data-bg="sand">
+            <div class="container">
+                <h2 class="section-heading">Things I built, and where they live.</h2>
 
-    <section id="projects">
-        <div class="section-header">
-            <h2>
-                Featured Projects
-                <span class="top-border"></span>
-                <span class="left-border"></span>
-            </h2>
-        </div>
-        <div class="projects-grid" id="projects-container"></div>
-    </section>
+                <div class="projects-grid">
+                    <!-- Slot 1 (Featured): Syantak — 3-System Repair Shop Platform -->
+                    <article class="project-card project-card--featured project-card--tilted-left"
+                        data-project-id="syantak">
+                        <div class="project-stage project-stage--showcase">
+                            <!-- Connected 3-System Visual Pipeline Switcher -->
+                            <div class="showcase-pipeline" role="tablist" aria-label="Syantak connected systems" style="--pipe-p: 0;">
+                                <div class="pipeline-track" aria-hidden="true">
+                                    <span class="pipeline-fill"></span>
+                                </div>
+                                <button type="button" class="pipeline-node is-active" role="tab" aria-selected="true"
+                                    data-slide="0"
+                                    data-url="syantak.ebocode.tech"
+                                    data-href="https://syantak.ebocode.tech"
+                                    data-cta="Open Syantak App ↗"
+                                    data-cta-tone="cobalt"
+                                    data-badge="Flutter App"
+                                    data-badge-tone="cobalt"
+                                    data-caption="1/3 · Offline-first Isar sync engine, Workmanager isolates, branch handoff state machine &amp; custom RTL Canvas-to-ESC/POS Bluetooth rasterizer.">
+                                    <span class="pipeline-thumb" aria-hidden="true">
+                                        <img src="assets/syantak-mobile.webp" alt="" draggable="false">
+                                    </span>
+                                    <span class="pipeline-info">
+                                        <span class="pipeline-num">01</span>
+                                        <span class="pipeline-label">Mobile App</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="pipeline-node" role="tab" aria-selected="false"
+                                    data-slide="1"
+                                    data-url="fix-status.ebocode.tech/preview"
+                                    data-href="https://fix-status.ebocode.tech/preview"
+                                    data-cta="Open Live Tracker ↗"
+                                    data-cta-tone="secondary"
+                                    data-badge="Live Tracker"
+                                    data-badge-tone="sand"
+                                    data-caption="2/3 · Dual-project public projection synced via privacy toggles, QR deep-linking &amp; quota-guarded 14-day TTL cleanup.">
+                                    <span class="pipeline-thumb" aria-hidden="true">
+                                        <img src="assets/syantak-portal.webp" alt="" draggable="false">
+                                    </span>
+                                    <span class="pipeline-info">
+                                        <span class="pipeline-num">02</span>
+                                        <span class="pipeline-label">Customer Portal</span>
+                                    </span>
+                                </button>
+                                <button type="button" class="pipeline-node" role="tab" aria-selected="false"
+                                    data-slide="2"
+                                    data-url="Private Owner Portal"
+                                    data-href=""
+                                    data-cta="Private Hub · Previews Only"
+                                    data-cta-tone="private"
+                                    data-badge="Private · Screens"
+                                    data-badge-tone="yellow"
+                                    data-caption="3/3 · Next.js owner hub with Delta Sync, 1-doc aggregation rollups, scrypt + OTP security &amp; strict branch isolation (sample data).">
+                                    <span class="pipeline-thumb" aria-hidden="true">
+                                        <img src="assets/syantak-dashboard.webp" alt="" draggable="false">
+                                    </span>
+                                    <span class="pipeline-info">
+                                        <span class="pipeline-num">03</span>
+                                        <span class="pipeline-label">Owner Hub</span>
+                                    </span>
+                                </button>
+                            </div>
 
-    <section id="contact">
-        <div class="section-header">
-            <h2>
-                Get In Touch
-                <span class="top-border"></span>
-                <span class="left-border"></span>
-            </h2>
-        </div>
-        <div class="contact-container">
-            <p style="margin-bottom: 2rem; color: var(--text-muted);">
-                Feel free to reach out for collaborations or just a friendly hello.
-            </p>
-            
-            <form id="contact-form" action="https://formspree.io/f/mnjjjpod" method="POST">
-                <input type="text" name="name" placeholder="Your Name" required>
-                <input type="email" name="email" placeholder="Your Email" required>
-                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-                <button type="submit" class="btn" style="width: 100%; border:none; cursor: pointer;">Send Message</button>
-            </form>
-        </div>
-    </section>
+                            <!-- Clean Sliding System Viewer with Edge Arrows -->
+                            <div class="showcase-viewer" id="syantak-viewer">
+                                <button type="button" class="showcase-arrow showcase-arrow--prev" id="syantak-prev" aria-label="Previous system">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                                </button>
 
-    <button id="back-to-top" aria-label="Back to Top">
-        <i data-lucide="arrow-up"></i>
-    </button>
-    
-    <footer>
-        <p>&copy; <span id="year"></span> Omar Khateeb. All Rights Reserved.</p>
-    </footer>
+                                <div class="device-frame browser-frame showcase-frame">
+                                    <div class="browser-topbar">
+                                        <div class="browser-dots" aria-hidden="true">
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                        <div class="browser-url" id="syantak-url">syantak.ebocode.tech</div>
+                                        <span class="browser-badge browser-badge--cobalt" id="syantak-badge">Flutter App</span>
+                                        <button type="button" class="topbar-expand-btn" id="syantak-expand" aria-label="Expand image preview" title="Preview larger">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                                        </button>
+                                    </div>
+                                    <div class="browser-screen showcase-viewport previewable-screen" id="syantak-viewport" title="Click to preview image">
+                                        <div class="showcase-track" id="syantak-track" style="--active-slide: 0;">
+                                            <div class="showcase-slide" aria-hidden="false">
+                                                <img src="assets/syantak-mobile.webp"
+                                                    alt="Syantak Flutter mobile app showing device intake, active workshop queue, and spare-parts inventory screens."
+                                                    width="1080" height="640" draggable="false">
+                                            </div>
+                                            <div class="showcase-slide" aria-hidden="true">
+                                                <img src="assets/syantak-portal.webp"
+                                                    alt="Syantak customer tracking portal showing live repair status, 4-step timeline, rating card, and receipt details."
+                                                    width="1080" height="640" draggable="false">
+                                            </div>
+                                            <div class="showcase-slide" aria-hidden="true">
+                                                <img src="assets/syantak-dashboard.webp"
+                                                    alt="Syantak private owner analytics dashboard showing multi-branch revenue, net profit, and top fault breakdowns with sample data."
+                                                    width="1080" height="640" draggable="false">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+                                <button type="button" class="showcase-arrow showcase-arrow--next" id="syantak-next" aria-label="Next system">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                                </button>
+                            </div>
+
+                            <!-- Above-the-Fold System Link Action Bar + Caption -->
+                            <div class="showcase-footer">
+                                <div class="showcase-action-row">
+                                    <a class="project-link showcase-stage-link" id="syantak-stage-link"
+                                        href="https://syantak.ebocode.tech" target="_blank"
+                                        rel="noopener noreferrer">Open Syantak App ↗</a>
+                                    <span class="showcase-private-pill" id="syantak-stage-private" hidden>
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                        <span id="syantak-stage-private-text">Private Hub · Previews Only</span>
+                                    </span>
+                                    <span class="showcase-counter" id="syantak-counter">1 / 3</span>
+                                </div>
+                                <p class="showcase-caption" id="syantak-caption">1/3 · Offline-first Isar sync engine, Workmanager isolates, branch handoff state machine &amp; custom RTL Canvas-to-ESC/POS Bluetooth rasterizer.</p>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-eyebrow">3-System Architecture</span>
+                            <h3 class="project-title">Syantak — Repair Shop Platform</h3>
+                            <p class="project-desc">Offline-first, multi-tenant repair platform engineered to run
+                                multi-branch operations within Firebase's free Spark read limits:</p>
+                            <ul class="project-highlights" aria-label="Core engineering highlights">
+                                <li><strong>Sync &amp; Conflict Guard:</strong> Local Isar DB with Workmanager isolates,
+                                    client-side receipt sequencing, and <code>updatedAt</code> conflict resolution so
+                                    offline edits never get overwritten.</li>
+                                <li><strong>RTL Thermal Rasterizer:</strong> Offscreen Dart Canvas compositor
+                                    (<code>384px</code> / 58mm) rendering Arabic templates and dynamic QR links directly
+                                    to ESC/POS Bluetooth bitmaps.</li>
+                                <li><strong>Branch Transfers &amp; Anti-Tamper:</strong> Cross-branch ownership state
+                                    machine with FCM routing, hardware device binding, and network-time rollback
+                                    protection.</li>
+                                <li><strong>95%+ Read Reduction:</strong> Next.js Delta Sync, L1 server TTL cache,
+                                    single-doc aggregation rollups, <code>scrypt</code> + OTP verification, and
+                                    <code>HS256</code> <code>HttpOnly</code> sessions.</li>
+                            </ul>
+                            <div class="project-meta">
+                                <ul class="project-tags" aria-label="Technologies used">
+                                    <li class="project-tag">Flutter</li>
+                                    <li class="project-tag">Next.js</li>
+                                    <li class="project-tag">Firebase</li>
+                                    <li class="project-tag">Isar DB</li>
+                                    <li class="project-tag">Vanilla JS</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Slot 2: Nasaq POS — Adaptive Multi-Store Showcase -->
+                    <article class="project-card project-card--featured project-card--tilted-right" data-project-id="project-1">
+                        <div class="project-stage">
+                            <div class="nasaq-showcase" id="nasaq-showcase">
+                                <!-- Adaptive Store Mode Switcher -->
+                                <div class="nasaq-modes" role="tablist" aria-label="Adaptable store configurations">
+                                    <button type="button" class="nasaq-mode-btn is-active" role="tab"
+                                        aria-selected="true" data-mode="mobile" data-target="0"
+                                        data-modules="pos · inventory · repairs · commissions">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>
+                                        <span>Mobile Shops</span>
+                                    </button>
+                                    <button type="button" class="nasaq-mode-btn" role="tab" aria-selected="false"
+                                        data-mode="supermarket" data-target="1"
+                                        data-modules="pos · barcode · inventory · customer_display">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
+                                        <span>Supermarkets</span>
+                                    </button>
+                                    <button type="button" class="nasaq-mode-btn" role="tab" aria-selected="false"
+                                        data-mode="bookstore" data-target="2"
+                                        data-modules="pos · printing_services · inventory · expenses">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+                                        <span>Bookstores</span>
+                                    </button>
+                                    <button type="button" class="nasaq-mode-btn" role="tab" aria-selected="false"
+                                        data-mode="restaurant" data-target="3"
+                                        data-modules="pos · kitchen · delivery · expenses">
+                                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                                        <span>Restaurants</span>
+                                    </button>
+                                </div>
+
+                                <div class="nasaq-stage-frame">
+                                    <button type="button" class="showcase-arrow showcase-arrow--prev nasaq-arrow"
+                                        id="nasaq-prev" aria-label="Previous Nasaq module screen">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+                                    </button>
+
+                                    <div class="device-frame tablet-frame">
+                                        <div class="tablet-screen previewable-screen" data-project-gallery="nasaq"
+                                            data-active-index="0"
+                                            data-preview-title="01 · Mobile & Electronics POS"
+                                            data-preview-badge="Mobile Shops · 5 Active Modules"
+                                            data-preview-caption="Tailored mobile shop register displaying only relevant modules (Sales, Inventory, Commissions, Repairs, Expenses) alongside phone accessories & cart."
+                                            data-preview-gallery='[
+                                                {
+                                                    "src": "assets/project-1.webp",
+                                                    "alt": "Nasaq POS configured for mobile shops with only Sales, Inventory, Commissions, Repairs, and Expenses tabs visible.",
+                                                    "title": "01 · Mobile & Electronics POS",
+                                                    "badge": "Mobile Shops · 5 Modules",
+                                                    "caption": "Focused mobile-shop configuration exposing only Sales, Inventory, Commissions, Repairs, and Expenses with barcode & accessory checkout."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-supermarket.webp",
+                                                    "alt": "Nasaq POS supermarket configuration displaying grocery products, dairy, oils, beverages, and a streamlined 3-tab navigation bar.",
+                                                    "title": "02 · Supermarket & Grocery POS",
+                                                    "badge": "Supermarkets · 3 Modules",
+                                                    "caption": "Streamlined grocery checkout hiding unused tabs cleanly (Sales, Inventory, Expenses only) with rapid barcode scan categories and cart totals."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-printing.webp",
+                                                    "alt": "Nasaq Bookstore and Copy Center view displaying metered A4/A3 printing tiles, binding, lamination, and 4 focused bookstore tabs.",
+                                                    "title": "03 · Print & Library Counter",
+                                                    "badge": "Bookstores · 4 Modules",
+                                                    "caption": "Bookstore & copy-center workspace featuring only Sales, Printing, Inventory, and Expenses with paper batch multipliers and bindery presets."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-restaurant.webp",
+                                                    "alt": "Nasaq Restaurant POS edition in a warm orange theme showing meals, drinks, burger/pizza subcategories, Kitchen and Delivery tabs.",
+                                                    "title": "04 · Restaurant & F&B POS",
+                                                    "badge": "Restaurants · Kitchen & Delivery",
+                                                    "caption": "Warm orange restaurant workspace with custom F&B menu categories (Burgers, Pizza, Shawarma, Drinks) plus dedicated Kitchen & Delivery tabs."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-customer-display.webp",
+                                                    "alt": "Nasaq LAN Customer Display web interface synced live via WebSocket showing cart items and payment total.",
+                                                    "title": "05 · Dual-Screen Customer Display",
+                                                    "badge": "Dart HttpServer · WebSocket",
+                                                    "caption": "Embedded HTTP & WebSocket server streaming scanned cart items, product thumbnails, and totals live to secondary checkout displays."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-maintenance.webp",
+                                                    "alt": "Nasaq Hardware Repair desk displaying device selector, repair notes, cost vs customer price fields, and net-profit toggle.",
+                                                    "title": "06 · Device Repair Desk",
+                                                    "badge": "Mobile Shops · Maintenance",
+                                                    "caption": "Dedicated repair intake tracking device type, fault details, parts cost vs customer price, and net-profit mode with focused mobile shop tabs."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-inventory.webp",
+                                                    "alt": "Nasaq Inventory screen highlighting low-stock threshold alerts, barcode badges, and Excel/PDF export tools.",
+                                                    "title": "07 · Smart Inventory & Alerts",
+                                                    "badge": "SQLite FFI · Excel & A4 PDF",
+                                                    "caption": "Barcode-tagged stock control flagging minimum-threshold shortages, paired with Excel exports and printable A4 shortage PDFs."
+                                                },
+                                                {
+                                                    "src": "assets/nasaq-reports.webp",
+                                                    "alt": "Nasaq Admin Reports screen displaying daily net profit, printer meter telemetry, and PDF/Telegram/Email export buttons.",
+                                                    "title": "08 · Profit & Printer Telemetry",
+                                                    "badge": "PDF · Telegram · SMTP",
+                                                    "caption": "Daily/monthly profit analytics paired with printer meter variance checks and automated PDF, Telegram, and Email report dispatch."
+                                                }
+                                            ]'>
+                                            <img id="nasaq-active-img" src="assets/project-1.webp"
+                                                alt="Nasaq POS configured for mobile shops with only Sales, Inventory, Commissions, Repairs, and Expenses tabs visible."
+                                                loading="lazy" draggable="false">
+                                            <button type="button" class="screen-expand-btn screen-expand-btn--gallery"
+                                                id="nasaq-expand-btn" aria-label="Open Nasaq screen in lightbox">
+                                                <span id="nasaq-expand-label">Inspect</span>
+                                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                                            </button>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="showcase-arrow showcase-arrow--next nasaq-arrow"
+                                        id="nasaq-next" aria-label="Next Nasaq module screen">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+                                    </button>
+                                </div>
+
+                                <!-- All 8 Live Screen Thumbnails Visible Upfront (Row 1: 4 Store Modes, Row 2: Operations) -->
+                                <div class="nasaq-reel" role="tablist" aria-label="Nasaq application screens">
+                                    <button type="button" class="nasaq-thumb is-active" role="tab" aria-selected="true"
+                                        data-slide="0" data-mode="mobile">
+                                        <img src="assets/project-1.webp" alt="Mobile shop POS preview" loading="lazy" draggable="false">
+                                        <span>Mobile POS</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="1" data-mode="supermarket">
+                                        <img src="assets/nasaq-supermarket.webp" alt="Supermarket POS preview" loading="lazy" draggable="false">
+                                        <span>Supermarket</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="2" data-mode="bookstore">
+                                        <img src="assets/nasaq-printing.webp" alt="Print and Library preview" loading="lazy" draggable="false">
+                                        <span>Print Shop</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="3" data-mode="restaurant">
+                                        <img src="assets/nasaq-restaurant.webp" alt="Orange restaurant POS preview" loading="lazy" draggable="false">
+                                        <span>Restaurant</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="4" data-mode="supermarket">
+                                        <img src="assets/nasaq-customer-display.webp" alt="Customer Display preview" loading="lazy" draggable="false">
+                                        <span>Customer UI</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="5" data-mode="mobile">
+                                        <img src="assets/nasaq-maintenance.webp" alt="Device Repair preview" loading="lazy" draggable="false">
+                                        <span>Repairs</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="6" data-mode="mobile">
+                                        <img src="assets/nasaq-inventory.webp" alt="Inventory alerts preview" loading="lazy" draggable="false">
+                                        <span>Inventory</span>
+                                    </button>
+                                    <button type="button" class="nasaq-thumb" role="tab" aria-selected="false"
+                                        data-slide="7" data-mode="bookstore">
+                                        <img src="assets/nasaq-reports.webp" alt="Analytics reports preview" loading="lazy" draggable="false">
+                                        <span>Analytics</span>
+                                    </button>
+                                </div>
+
+                                <div class="nasaq-status-row">
+                                    <div class="showcase-action-row">
+                                        <a class="project-link showcase-stage-link" id="nasaq-stage-link"
+                                            href="https://nasaq.ebocode.tech" target="_blank"
+                                            rel="noopener noreferrer">Open Nasaq Preview ↗</a>
+                                        <span class="showcase-counter" id="nasaq-counter">1 / 8</span>
+                                    </div>
+                                    <p class="nasaq-caption" id="nasaq-caption">Focused mobile-shop configuration exposing only Sales, Inventory, Commissions, Repairs, and Expenses.</p>
+                                    <div class="nasaq-status-badges">
+                                        <code class="nasaq-modules-pill" id="nasaq-modules-pill">pos · inventory · repairs · commissions</code>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-eyebrow">Modular Multi-Store Engine</span>
+                            <h3 class="project-title">Nasaq POS — Adaptive Retail Suite</h3>
+                            <p class="project-desc">One desktop POS architecture engineered to adapt dynamically for
+                                supermarkets, mobile &amp; repair shops, bookstores &amp; print centers, and
+                                restaurants:</p>
+                            <ul class="project-highlights" aria-label="Core engineering highlights">
+                                <li><strong>Cloud Feature Provisioning:</strong> Dynamic <code>TabBar</code> &amp; role
+                                    gating driven by Firestore license flags (<code>pos</code>, <code>inventory</code>,
+                                    <code>printing_services</code>, <code>maintenance</code>, <code>commissions</code>,
+                                    <code>kitchen</code>, <code>delivery</code>, <code>expenses</code>).</li>
+                                <li><strong>LAN WebSocket Display:</strong> Embedded <code>dart:io</code> HTTP &amp;
+                                    WebSocket server pushing live cart updates and product assets to secondary customer
+                                    displays with <code>no-store</code> sync.</li>
+                                <li><strong>SQLite FFI, Security &amp; HID:</strong> Sequential invoicing, closed-loop
+                                    shift audits, window-close <code>.POS_AutoBackups</code>, Telegram/SMTP/PDF exports,
+                                    SHA-256 hardware locking, and barcode numeral normalization.</li>
+                            </ul>
+                            <div class="project-meta">
+                                <ul class="project-tags" aria-label="Technologies used">
+                                    <li class="project-tag">Flutter Desktop</li>
+                                    <li class="project-tag">Dart</li>
+                                    <li class="project-tag">SQLite FFI</li>
+                                    <li class="project-tag">WebSockets</li>
+                                    <li class="project-tag">Firestore Sync</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Slot 3: Project 2 (TV Frame with 4x2 animated remote focus ring) -->
+                    <article class="project-card project-card--featured project-card--compact project-card--tilted-alt" data-project-id="project-2">
+                        <div class="project-stage">
+                            <div class="device-frame tv-frame">
+                                <div class="tv-bezel">
+                                    <div class="tv-screen previewable-screen" data-preview-title="Samsung Smart TV Movie Browser"
+                                        data-preview-badge="Tizen OS"
+                                        data-preview-caption="Smart TV browsing UI designed for remote D-pad focus navigation and filtered media grids.">
+                                        <img src="assets/project-2.webp"
+                                            alt="Samsung Smart TV Movie Browser running on Tizen OS with rows of movie and anime posters."
+                                            loading="lazy" draggable="false">
+                                        <div class="tv-focus-ring" id="tv-focus-ring" aria-hidden="true"></div>
+                                        <button type="button" class="screen-expand-btn" aria-label="Expand Smart TV Movie Browser preview">
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="tv-stand-neck" aria-hidden="true"></div>
+                                <div class="tv-stand-base" aria-hidden="true"></div>
+                            </div>
+                        </div>
+                        <div class="project-body">
+                            <span class="project-eyebrow">Smart TV · Tizen OS</span>
+                            <h3 class="project-title">Samsung Smart TV Movie Browser (Tizen OS)</h3>
+                            <p class="project-desc">A Tizen OS web app made for a remote control: custom D-pad
+                                navigation mapping and ad-blocking logic.</p>
+                            <div class="project-meta">
+                                <ul class="project-tags" aria-label="Technologies used">
+                                    <li class="project-tag">Tizen OS</li>
+                                    <li class="project-tag">Vanilla JS</li>
+                                    <li class="project-tag">TV APIs</li>
+                                </ul>
+                                <a class="project-link" href="" target="_blank" rel="noopener noreferrer" hidden>View
+                                    project ↗</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SKILLS -->
+        <section id="skills" class="section-block" data-bg="yellow">
+            <div class="container">
+                <h2 class="section-heading">What's in my toolbox.</h2>
+
+                <div class="skills-board" id="skills-board"
+                    aria-label="Interactive skill chips toss game. Grab and toss all 11 skill chips into the hoop to win.">
+                    <div class="skills-hud">
+                        <span class="skills-hint" id="skills-hint">Toss all 11 chips into the hoop</span>
+                        <div class="skills-controls">
+                            <span class="skills-stat" id="skills-score" aria-live="polite">0 / 11</span>
+                            <span class="skills-stat skills-stat--time" id="skills-timer">0.0s</span>
+                            <button type="button" class="skills-reset-btn" id="skills-reset" aria-label="Reset game">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="skills-hoop" id="skills-hoop" aria-hidden="true">
+                        <div class="hoop-backboard" id="hoop-backboard">
+                            <div class="hoop-square"></div>
+                        </div>
+                        <div class="hoop-rim" id="hoop-rim">
+                            <span class="hoop-lip"></span>
+                        </div>
+                        <div class="hoop-net" id="hoop-net"></div>
+                        <div class="hoop-callout" id="hoop-callout"></div>
+                    </div>
+
+                    <button type="button" class="skill-chip" data-tone="paper">JavaScript</button>
+                    <button type="button" class="skill-chip" data-tone="yellow">Node.js</button>
+                    <button type="button" class="skill-chip" data-tone="cobalt">Flutter</button>
+                    <button type="button" class="skill-chip" data-tone="sand">Dart</button>
+                    <button type="button" class="skill-chip" data-tone="paper">SQL</button>
+                    <button type="button" class="skill-chip" data-tone="yellow">SQLite</button>
+                    <button type="button" class="skill-chip" data-tone="sand">Git &amp; GitHub</button>
+                    <button type="button" class="skill-chip" data-tone="cobalt">Java</button>
+                    <button type="button" class="skill-chip" data-tone="paper">Tizen OS</button>
+                    <button type="button" class="skill-chip" data-tone="yellow">System analysis</button>
+                    <button type="button" class="skill-chip" data-tone="sand">Refactoring</button>
+
+                    <div class="skills-tray" id="skills-tray" aria-label="Scored skills">
+                        <span class="skills-tray-empty" id="skills-tray-empty">Scored chips land here</span>
+                    </div>
+
+                    <div class="skills-win" id="skills-win" hidden aria-live="polite">
+                        <div class="skills-win-card">
+                            <span class="skills-win-badge">11 / 11 Cleared</span>
+                            <h3 class="skills-win-title">Toolbox Full!</h3>
+                            <p class="skills-win-meta" id="skills-win-meta">Time: 0.0s</p>
+                            <button type="button" class="pill-btn pill-btn--cobalt skills-play-again" id="skills-play-again">Play again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. ABOUT -->
+        <section id="about" class="section-block" data-bg="sand">
+            <div class="container">
+                <h2 class="section-heading">Software that fades into the daily routine.</h2>
+
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <p>I build desktop systems, mobile apps, and web tools meant to be used without thinking
+                            twice—whether that means ringing up a customer during a busy counter rush or tracking
+                            inventory and repairs without fighting the interface.</p>
+                        <p>Most of my work sits close to real workflows: designing clean SQLite schemas, untangling old
+                            codebases, and keeping the small interactions crisp so the tool stays out of the person's
+                            way.</p>
+                    </div>
+
+                    <aside class="facts-card" aria-label="Quick facts">
+                        <ul class="facts-list">
+                            <li class="fact-item">
+                                <span class="fact-value">3+ years coding</span>
+                                <span class="fact-label">Shipping desktop, mobile, and web software</span>
+                            </li>
+                            <li class="fact-item">
+                                <span class="fact-value">10+ projects</span>
+                                <span class="fact-label">Built for daily retail, mobile, and web workflows</span>
+                            </li>
+                            <li class="fact-item fact-time">
+                                <span class="fact-value" id="visitor-greeting">Hello — local time</span>
+                                <span class="fact-label" id="visitor-clock">Checking your clock...</span>
+                            </li>
+                        </ul>
+                    </aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. CONTACT (COBALT) -->
+        <section id="contact" class="contact-section" data-bg="cobalt">
+            <div class="container contact-grid">
+                <div class="contact-intro">
+                    <h2 class="section-heading contact-heading">Have something that needs building?</h2>
+                    <a class="email-scramble" id="email-link" href="mailto:omarizxt@gmail.com"
+                        data-email="omarizxt@gmail.com">omarizxt@gmail.com</a>
+                    <p class="contact-lead">Drop a note in the form to send straight to my inbox—or connect with me on:</p>
+
+                    <ul class="social-pills" aria-label="Social links">
+                        <li>
+                            <a class="social-pill" href="https://github.com/Omarixzt" target="_blank" rel="noopener noreferrer">
+                                <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                                <span>GitHub</span><span class="social-ext" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="social-pill" href="https://www.linkedin.com/in/omarixzt" target="_blank" rel="noopener noreferrer">
+                                <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                                <span>LinkedIn</span><span class="social-ext" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="social-pill" href="https://www.instagram.com/0marize" target="_blank" rel="noopener noreferrer">
+                                <svg class="social-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                <span>Instagram</span><span class="social-ext" aria-hidden="true">↗</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="contact-card" id="contact-card">
+                    <div class="contact-plane-stage" id="contact-plane-stage" aria-hidden="true">
+                        <svg class="contact-flight-svg" width="250" height="260" viewBox="0 0 250 260" fill="none">
+                            <defs>
+                                <mask id="flight-trail-mask" maskUnits="userSpaceOnUse">
+                                    <path class="flight-mask-path" pathLength="100"
+                                        d="M 155 240 C 110 218, 60 165, 118 122 C 156 94, 188 128, 152 146 C 118 164, 92 126, 146 66 C 184 24, 232 -2, 266 -18"
+                                        stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" fill="none"/>
+                                </mask>
+                            </defs>
+                            <path class="flight-dashed-path"
+                                d="M 155 240 C 110 218, 60 165, 118 122 C 156 94, 188 128, 152 146 C 118 164, 92 126, 146 66 C 184 24, 232 -2, 266 -18"
+                                stroke="#1E40FF" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="6 6"
+                                mask="url(#flight-trail-mask)"/>
+                        </svg>
+                        <span class="contact-flying-plane">
+                            <svg width="30" height="26" viewBox="0 0 28 24" fill="none">
+                                <polygon points="2,2 26,12 2,22 7,12" fill="#FFFCF6" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+                                <polygon points="2,22 26,12 7,12" fill="#FFB400" stroke="#111111" stroke-width="2.2" stroke-linejoin="round"/>
+                                <line x1="7" y1="12" x2="26" y2="12" stroke="#111111" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </span>
+                    </div>
+                    <div class="contact-card-head">
+                        <span class="contact-card-eyebrow">Quick Message</span>
+                    </div>
+                    <form class="contact-form" id="contact-form" action="https://formspree.io/f/mnjjjpod" method="POST" novalidate>
+                        <div class="contact-form-row">
+                            <div class="contact-field">
+                                <label class="contact-label" for="contact-name">Your name</label>
+                                <input class="contact-input" id="contact-name" name="name" type="text"
+                                    placeholder="Ahmad" autocomplete="name" required>
+                            </div>
+                            <div class="contact-field">
+                                <label class="contact-label" for="contact-email">Email address</label>
+                                <input class="contact-input" id="contact-email" name="email" type="email"
+                                    placeholder="you@example.com" autocomplete="email" required>
+                            </div>
+                        </div>
+                        <div class="contact-field">
+                            <label class="contact-label" for="contact-message">Project or message</label>
+                            <textarea class="contact-input contact-textarea" id="contact-message" name="message" rows="4"
+                                placeholder="Tell me what you're building, timeline, or how I can help..." required></textarea>
+                        </div>
+                        <div class="contact-form-footer">
+                            <div class="contact-feedback" id="contact-feedback" aria-live="polite">
+                                <span id="contact-status-text"></span>
+                                <button type="button" class="contact-copy-btn" id="contact-copy" hidden>Copy message</button>
+                            </div>
+                            <button type="submit" class="pill-btn contact-submit-btn" id="contact-submit">
+                                <span class="send-btn-text" id="send-btn-text">Send message</span>
+                                <span class="send-btn-plane" aria-hidden="true">
+                                    <svg width="18" height="16" viewBox="0 0 28 24" fill="none">
+                                        <polygon points="2,2 26,12 2,22 7,12" fill="currentColor" opacity="0.14"/>
+                                        <polygon points="2,2 26,12 2,22 7,12" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                                        <line x1="7" y1="12" x2="26" y2="12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <footer class="container site-footer">
+                <span>&copy; <span id="footer-year"></span> Omar Khateeb</span>
+            </footer>
+        </section>
+    </main>
+
+    <!-- In-Site Smooth Image Preview Lightbox -->
+    <div class="lightbox" id="image-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+        <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+        <div class="lightbox-dialog">
+            <div class="lightbox-bar">
+                <div class="lightbox-heading">
+                    <div class="browser-dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <span class="lightbox-title" id="lightbox-title">Image Preview</span>
+                    <span class="lightbox-badge" id="lightbox-badge" hidden></span>
+                </div>
+                <div class="lightbox-actions">
+                    <span class="lightbox-counter" id="lightbox-counter" hidden>1 / 3</span>
+                    <button type="button" class="lightbox-btn" id="lightbox-zoom" aria-pressed="false" aria-label="Toggle zoom">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                        <span id="lightbox-zoom-label">Zoom</span>
+                    </button>
+                    <button type="button" class="lightbox-btn lightbox-btn--close" id="lightbox-close" aria-label="Close preview">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="lightbox-stage-wrap">
+                <button type="button" class="lightbox-nav lightbox-nav--prev" id="lightbox-prev" aria-label="Previous image" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <div class="lightbox-stage" id="lightbox-stage">
+                    <img class="lightbox-img" id="lightbox-img" src="" alt="" draggable="false">
+                </div>
+                <button type="button" class="lightbox-nav lightbox-nav--next" id="lightbox-next" aria-label="Next image" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+            </div>
+
+            <div class="lightbox-footer">
+                <p class="lightbox-caption" id="lightbox-caption"></p>
+                <div class="lightbox-thumbs" id="lightbox-thumbs" hidden></div>
+            </div>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 
 </html>
-
