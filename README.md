@@ -1,53 +1,45 @@
-Omar Khateeb | Software Engineer Portfolio
-Welcome to the repository of my personal portfolio website. This project is a modern, interactive platform designed to showcase my technical skills, software projects, and professional background as a Software Engineer.
+# Omar Khateeb | Software Engineer Portfolio
 
-Tech Stack
-The portfolio is built with performance and aesthetics in mind, utilizing modern web technologies:
+Welcome to the repository for my personal portfolio website—a fast, zero-dependency interactive showcase built to highlight my software engineering work across desktop systems, mobile apps, and web tools.
 
-Core: HTML5, CSS3, and JavaScript (ES6+).
+## Tech Stack
 
-Animations: GSAP (GreenSock) powers high-end animations and scroll-triggered effects via ScrollTrigger.
+- **Core:** Semantic **HTML5**, modern **CSS3** (custom properties, variable typography with `Bricolage Grotesque`, scroll-driven theme transitions, responsive breakpoints down to `360px`), and **Vanilla JavaScript (ES6+)** with zero external JS runtime dependencies.
+- **Media & Assets:** **WebP**-optimized project screenshots and UI previews (`assets/`) paired with crisp inline **SVGs**.
+- **Contact & Delivery:** Integrated with **Formspree** for direct inbox submissions, with a `mailto:` and clipboard copy fallback when offline or blocked.
 
-Typing Effect: Typed.js provides the dynamic typing effect in the hero section.
+## Key Features
 
-Icons: Lucide Icons for a clean, minimalist UI.
+- **Interactive Pixel-Art Hero:** Procedural pixel-art SVG avatar with clickable sunglasses-drop replay, speech bubble, and cursor-proximity variable font-weight response on the hero headline.
+- **Interactive Multi-System Project Showcases:**
+  - **Syantak — Repair Shop Platform:** Connected 3-system switcher (`Mobile App`, `Customer Portal`, `Owner Hub`) with swipe/keyboard slide controls and context-synced action links.
+  - **Nasaq POS — Adaptive Retail Suite:** Multi-store mode switcher (`Mobile Shops`, `Supermarkets`, `Bookstores`, `Restaurants`) with an 8-screen thumbnail gallery, live module indicator pills, and preview link.
+  - **Samsung Smart TV Movie Browser (Tizen OS):** Framed TV showcase featuring an animated 4×2 D-pad remote focus ring.
+- **In-Site Image Lightbox:** Custom accessible modal viewer with zoom toggle, keyboard shortcuts (`ArrowLeft`, `ArrowRight`, `Escape`), thumbnail navigation, and slider state sync.
+- **Playable Toolbox Hoop-Toss Game:** Physics-driven skill board (`requestAnimationFrame` simulation, gravity, collisions, gentle rim-magnet assist, score & best-time tracking, keyboard toss support via `Enter`/`Space`, and a `prefers-reduced-motion` static fallback).
+- **Performance & Accessibility:** Smooth scroll theme transitions via `IntersectionObserver`, off-screen animation pausing, `WebP` compressed screenshots, keyboard navigation, and reduced-motion support.
+- **Contact Form with Paper-Plane Animation:** Client-side validation, Formspree submission, animated paper-plane launch sequence, and interactive email scramble on hover.
 
-Deployment and Forms: Integrated with Formspree for direct email communication from the contact form.
+## Project Structure
 
-Key Features
-Dynamic Project Rendering: Projects are managed as an array of objects in JavaScript, allowing for easy updates and maintenance.
+- `index.html`: Page markup, interactive showcase galleries, toolbox game board, lightbox dialog, and contact form.
+- `style.css`: Neo-brutalist theme tokens, responsive layouts (`360px`+), device frames (browser, tablet, TV), game styling, and flight animations.
+- `script.js`: Pixel-art SVG renderer, 2D hoop-toss physics engine, slider/gallery controllers, lightbox logic, contact form handling, and UI effects.
+- `assets/`: `WebP` project screenshots and `favicon.png`.
 
-Interactive UI: Features Magnetic Buttons that react to mouse movements and custom hover effects.
+## Section Overview
 
-Responsive Design: Fully optimized for mobile, tablet, and desktop views.
+- **Hero:** Bold introduction featuring interactive pixel-art portrait, availability links, and variable-weight typography.
+- **Featured Work (`#work`):** Detailed engineering showcases for **Syantak**, **Nasaq POS**, and **Samsung Smart TV Movie Browser**.
+- **Skills (`#skills`):** Playable physics hoop-toss toolbox showcasing technical skills including JavaScript, Node.js, Flutter, Dart, SQL, SQLite, Git & GitHub, Java, Tizen OS, System analysis, and Refactoring.
+- **About (`#about`):** Engineering background paired with quick facts and a live visitor local-time greeting.
+- **Contact (`#contact`):** Formspree-powered message card alongside direct social links.
 
-Video Previews: Project cards support auto-playing video previews on hover for desktop or intersection for mobile.
+## Contact and Connect
 
-Custom Background: An interactive particle system rendered on an HTML5 Canvas.
-
-Project Structure
-index.html: The structural foundation of the site.
-
-style.css: Contains custom styling, CSS variables, and responsive media queries.
-
-script.js: Handles animation logic, project rendering, and interactive UI effects.
-
-Section Overview
-Hero Section: An engaging introduction featuring a typing effect and social links.
-
-About Me: A summary of my professional journey with a creative Code Block visualization.
-
-Skills: Highlighted technical expertise including Flutter, Node.js, and SQL.
-
-Featured Projects: A grid of my latest work, featuring Mobile, Web, and Desktop solutions.
-
-Contact: A clean, functional form for professional inquiries.
-
-Contact and Connect
 Feel free to reach out for collaborations or opportunities:
 
-GitHub: github.com/Omarixzt
-
-LinkedIn: linkedin.com/in/omarkhateeb7
-
-Email: omarizxt@gmail.com
+- **GitHub:** [github.com/Omarixzt](https://github.com/Omarixzt)
+- **LinkedIn:** [linkedin.com/in/omarixzt](https://www.linkedin.com/in/omarixzt)
+- **Instagram:** [instagram.com/0marize](https://www.instagram.com/0marize)
+- **Email:** [omarizxt@gmail.com](mailto:omarizxt@gmail.com)
