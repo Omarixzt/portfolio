@@ -822,10 +822,10 @@
 
         // Coordinates align directly over the 4x2 poster cards in assets/project-2.webp
         const positions = [
-            { left: 19.3, top: 7.5,  width: 12.8, height: 38.3 },
-            { left: 33.1, top: 7.5,  width: 15.2, height: 38.3 },
-            { left: 49.3, top: 7.5,  width: 15.2, height: 38.3 },
-            { left: 65.5, top: 7.5,  width: 15.1, height: 38.3 },
+            { left: 19.3, top: 7.5, width: 12.8, height: 38.3 },
+            { left: 33.1, top: 7.5, width: 15.2, height: 38.3 },
+            { left: 49.3, top: 7.5, width: 15.2, height: 38.3 },
+            { left: 65.5, top: 7.5, width: 15.1, height: 38.3 },
             { left: 64.8, top: 58.3, width: 13.0, height: 33.3 },
             { left: 50.5, top: 58.3, width: 12.9, height: 33.3 },
             { left: 36.4, top: 58.3, width: 12.9, height: 33.3 },
@@ -978,7 +978,8 @@
         const trayEl = document.getElementById('skills-tray');
         const trayEmptyEl = document.getElementById('skills-tray-empty');
         const winEl = document.getElementById('skills-win');
-        const winMetaEl = document.getElementById('skills-win-meta');
+        const winTimeValEl = document.getElementById('skills-win-time-val');
+        const winBestEl = document.getElementById('skills-win-best');
         const playAgainBtn = document.getElementById('skills-play-again');
 
         const chips = [];
@@ -998,6 +999,7 @@
         let calloutTimer = null;
         let rimAnimTimer = null;
         let netAnimTimer = null;
+        let activeDrag = null;
 
         const BEST_TIME_KEY = 'omar-skills-best-time';
         const pad = 12;
@@ -1166,28 +1168,37 @@
         const handleWin = () => {
             if (won) return;
             won = true;
+            activeDrag = null;
+            board.classList.remove('is-dragging-chip');
             board.classList.add('is-won');
             const elapsed = timerRunning ? Math.max(0.1, (performance.now() - timerStartMs) / 1000) : 0.0;
             stopTimer();
             const formatted = `${elapsed.toFixed(1)}s`;
             if (timerEl) timerEl.textContent = formatted;
 
-            let bestText = '';
+            if (winTimeValEl) {
+                winTimeValEl.textContent = formatted;
+            }
+
+            let bestLabel = '';
+            let isNewBest = false;
             try {
                 const prevRaw = localStorage.getItem(BEST_TIME_KEY);
                 const prevBest = prevRaw ? parseFloat(prevRaw) : NaN;
                 if (Number.isNaN(prevBest) || elapsed < prevBest) {
                     localStorage.setItem(BEST_TIME_KEY, elapsed.toFixed(1));
-                    bestText = ` · New best!`;
+                    bestLabel = 'New best!';
+                    isNewBest = true;
                 } else {
-                    bestText = ` · Best: ${prevBest.toFixed(1)}s`;
+                    bestLabel = `Best ${prevBest.toFixed(1)}s`;
                 }
             } catch (_) {
-                bestText = '';
+                bestLabel = '';
             }
 
-            if (winMetaEl) {
-                winMetaEl.textContent = `Cleared in ${formatted}${bestText}`;
+            if (winBestEl) {
+                winBestEl.textContent = bestLabel;
+                winBestEl.classList.toggle('is-new-best', isNewBest);
             }
 
             spawnConfetti();
@@ -1205,6 +1216,14 @@
             pill.textContent = c.label;
             trayEl.appendChild(pill);
             measureFloor();
+            chips.forEach((chip) => {
+                if (chip.scored || chip.scoring || chip.dragging) return;
+                const maxY = Math.max(pad, floorLimit - chip.h);
+                if (chip.y > maxY) {
+                    chip.y = maxY;
+                    renderChip(chip);
+                }
+            });
         };
 
         const scoreChip = (c, immediate = false) => {
@@ -1272,11 +1291,12 @@
             const totalRowsH = rows.length * 52;
             let startY = Math.max(54, floorLimit - totalRowsH);
 
-            rows.forEach((row) => {
+            rows.forEach((row, rowIdx) => {
                 let cursorX = Math.max(pad, pad + (maxRowW - row.width) / 2);
                 row.items.forEach((c) => {
                     c.homeX = cursorX;
                     c.homeY = startY;
+                    c.homeRow = rowIdx;
                     cursorX += c.w + gapX;
                 });
                 startY += 52;
@@ -1303,14 +1323,16 @@
         const prepareDropFromAbove = () => {
             computeHomePositions();
             const safeMaxX = hoop.rimLeft > pad + 180 ? hoop.rimLeft - 24 : boardW - pad;
-            chips.forEach((c, idx) => {
+            const rowCount = Math.max(1, ...chips.map((c) => (c.homeRow || 0) + 1));
+            chips.forEach((c) => {
                 if (c.scored || c.scoring) return;
                 const clampedHomeX = Math.min(c.homeX, Math.max(pad, safeMaxX - c.w));
-                c.x = Math.max(pad, Math.min(Math.max(pad, safeMaxX - c.w), clampedHomeX + (Math.random() * 14 - 7)));
-                c.y = -65 - idx * 34 - Math.random() * 30;
+                const rowFromBottom = (rowCount - 1) - (c.homeRow || 0);
+                c.x = Math.max(pad, Math.min(Math.max(pad, safeMaxX - c.w), clampedHomeX + (Math.random() * 6 - 3)));
+                c.y = -c.h - 24 - rowFromBottom * 56 - Math.random() * 14;
                 c.prevCy = c.y + c.h / 2;
-                c.vx = Math.random() * 2.0 - 1.0;
-                c.vy = 0.5 + Math.random() * 1.5;
+                c.vx = (Math.random() - 0.5) * 0.45;
+                c.vy = 1.0 + Math.random() * 0.8;
                 renderChip(c);
             });
         };
@@ -1379,47 +1401,71 @@
             }
         };
 
-        const resolveCollisions = () => {
-            for (let i = 0; i < chips.length; i++) {
-                const a = chips[i];
-                if (a.scored || a.scoring || a.noPileFrames > 0) continue;
-                for (let j = i + 1; j < chips.length; j++) {
-                    const b = chips[j];
-                    if (b.scored || b.scoring || b.noPileFrames > 0) continue;
-                    const ax = a.x + a.w / 2;
-                    const ay = a.y + a.h / 2;
-                    const bx = b.x + b.w / 2;
-                    const by = b.y + b.h / 2;
+        const resolveCollisions = (maxFloorY) => {
+            let separated = false;
+            const passes = 4;
+            for (let pass = 0; pass < passes; pass++) {
+                for (let i = 0; i < chips.length; i++) {
+                    const a = chips[i];
+                    if (a.dragging || a.scored || a.scoring || a.noPileFrames > 0) continue;
+                    for (let j = i + 1; j < chips.length; j++) {
+                        const b = chips[j];
+                        if (b.dragging || b.scored || b.scoring || b.noPileFrames > 0) continue;
+                        const ax = a.x + a.w / 2;
+                        const ay = a.y + a.h / 2;
+                        const bx = b.x + b.w / 2;
+                        const by = b.y + b.h / 2;
 
-                    const overlapX = (a.w + b.w) / 2 + 4 - Math.abs(ax - bx);
-                    const overlapY = (a.h + b.h) / 2 + 4 - Math.abs(ay - by);
+                        const overlapX = (a.w + b.w) / 2 + 6 - Math.abs(ax - bx);
+                        const overlapY = (a.h + b.h) / 2 + 5 - Math.abs(ay - by);
 
-                    if (overlapX > 0 && overlapY > 0) {
-                        if (overlapX < overlapY) {
-                            const dir = ax < bx ? -1 : 1;
-                            const push = overlapX * 0.5;
-                            if (!a.dragging) a.x += dir * push;
-                            if (!b.dragging) b.x -= dir * push;
-                            const avgVx = (a.vx + b.vx) * 0.5;
-                            if (!a.dragging) a.vx = avgVx + dir * 0.45;
-                            if (!b.dragging) b.vx = avgVx - dir * 0.45;
-                        } else {
-                            const dir = ay < by ? -1 : 1;
-                            const push = overlapY * 0.5;
-                            if (!a.dragging) a.y += dir * push;
-                            if (!b.dragging) b.y -= dir * push;
+                        if (overlapX > 0 && overlapY > 0) {
+                            separated = true;
+                            const maxXa = Math.max(pad, boardW - pad - a.w);
+                            const maxXb = Math.max(pad, boardW - pad - b.w);
+                            const maxYa = Math.max(pad, maxFloorY - a.h);
+                            const maxYb = Math.max(pad, maxFloorY - b.h);
 
-                            if (dir < 0 && !a.dragging) {
-                                if (a.vy > 0) a.vy = -a.vy * 0.25;
-                                a.vx *= 0.94;
-                            } else if (dir > 0 && !b.dragging) {
-                                if (b.vy > 0) b.vy = -b.vy * 0.25;
-                                b.vx *= 0.94;
+                            if (overlapX < overlapY) {
+                                const dir = ax < bx ? -1 : 1;
+                                const push = overlapX * 0.5;
+                                a.x = Math.max(pad, Math.min(maxXa, a.x + dir * push));
+                                b.x = Math.max(pad, Math.min(maxXb, b.x - dir * push));
+                                if (pass === 0) {
+                                    const avgVx = (a.vx + b.vx) * 0.5;
+                                    a.vx = avgVx + dir * 0.45;
+                                    b.vx = avgVx - dir * 0.45;
+                                }
+                            } else {
+                                const aUpper = ay <= by;
+                                const upper = aUpper ? a : b;
+                                const lower = aUpper ? b : a;
+                                const maxYUpper = aUpper ? maxYa : maxYb;
+                                const maxYLower = aUpper ? maxYb : maxYa;
+                                const lowerOnFloor = lower.y >= maxYLower - 1.5;
+
+                                if (lowerOnFloor) {
+                                    upper.y = Math.max(pad, Math.min(maxYUpper, upper.y - overlapY));
+                                } else {
+                                    upper.y = Math.max(pad, Math.min(maxYUpper, upper.y - overlapY * 0.65));
+                                    lower.y = Math.max(pad, Math.min(maxYLower, lower.y + overlapY * 0.35));
+                                }
+
+                                if (pass === 0) {
+                                    if (upper.vy > 0) upper.vy = -upper.vy * 0.2;
+                                    upper.vx *= 0.94;
+                                    const dxCenter = (upper.x + upper.w / 2) - (lower.x + lower.w / 2);
+                                    if (Math.abs(dxCenter) < Math.min(upper.w, lower.w) * 0.45 && lower.y > maxFloorY - lower.h - upper.h - 20) {
+                                        const nudgeDir = dxCenter === 0 ? (upper.x < boardW / 2 ? 1 : -1) : Math.sign(dxCenter);
+                                        upper.vx += nudgeDir * 0.6;
+                                    }
+                                }
                             }
                         }
                     }
                 }
             }
+            return separated;
         };
 
         const applyHoopMagnet = (c, maxFloorY) => {
@@ -1537,10 +1583,12 @@
                 }
             });
 
-            resolveCollisions();
+            if (resolveCollisions(maxFloorY)) {
+                anyMoving = true;
+            }
 
             chips.forEach((c) => {
-                if (c.scored || c.scoring) return;
+                if (c.scored || c.scoring || c.dragging) return;
                 const maxX = Math.max(pad, boardW - pad - c.w);
                 const maxY = Math.max(pad, maxFloorY - c.h);
                 c.x = Math.max(pad, Math.min(maxX, c.x));
@@ -1565,12 +1613,54 @@
             }
         };
 
+        let pointerTouchingPage = false;
+        let hasCenteredOnStart = false;
+        window.addEventListener('touchstart', (e) => {
+            pointerTouchingPage = e.touches.length > 0;
+        }, { passive: true });
+        window.addEventListener('touchend', (e) => {
+            pointerTouchingPage = e.touches.length > 0;
+        }, { passive: true });
+        window.addEventListener('touchcancel', (e) => {
+            pointerTouchingPage = e.touches.length > 0;
+        }, { passive: true });
+
+        const getBoardVisibilityRatio = () => {
+            const rect = board.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            if (rect.height <= 0 || vh <= 0) return 0;
+            const visibleTop = Math.max(0, rect.top);
+            const visibleBottom = Math.min(vh, rect.bottom);
+            const visibleH = Math.max(0, visibleBottom - visibleTop);
+            return visibleH / Math.min(rect.height, vh);
+        };
+
+        const centerBoardIfNeeded = (force = false) => {
+            if (won || activeDrag) return;
+            const rect = board.getBoundingClientRect();
+            const vh = window.innerHeight || document.documentElement.clientHeight;
+            const boardCenter = rect.top + rect.height / 2;
+            const viewportCenter = vh / 2;
+            const clipped = rect.top < 12 || rect.bottom > vh - 12;
+            const offCenter = Math.abs(boardCenter - viewportCenter) > 44;
+            if (force || clipped || offCenter) {
+                hasCenteredOnStart = true;
+                board.scrollIntoView({
+                    behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+                    block: 'center'
+                });
+            } else {
+                hasCenteredOnStart = true;
+            }
+        };
+
         const resetGame = () => {
             runGeneration += 1;
             stopTimer();
+            activeDrag = null;
             scoredCount = 0;
             won = false;
-            board.classList.remove('is-won');
+            board.classList.remove('is-won', 'is-dragging-chip');
             updateScoreHud();
             if (timerEl) timerEl.textContent = '0.0s';
             if (winEl) winEl.hidden = true;
@@ -1593,6 +1683,7 @@
 
             measureSizes();
             hasDropped = true;
+            board.classList.add('is-started');
 
             if (prefersReducedMotion()) {
                 placeStaticLayout();
@@ -1600,6 +1691,7 @@
                 prepareDropFromAbove();
                 ensureSim();
             }
+            centerBoardIfNeeded(false);
         };
 
         if (resetBtn) {
@@ -1609,111 +1701,283 @@
             playAgainBtn.addEventListener('click', resetGame);
         }
 
-        // Prevent touch-drag page scrolling inside the game board on touch devices until completed
-        board.addEventListener('touchmove', (e) => {
-            if (!won) e.preventDefault();
-        }, { passive: false });
+        if (winEl) {
+            winEl.querySelectorAll('.rack-tile').forEach((tile) => {
+                tile.addEventListener('click', () => {
+                    tile.classList.remove('is-tapped');
+                    void tile.offsetWidth;
+                    tile.classList.add('is-tapped');
+                    setTimeout(() => tile.classList.remove('is-tapped'), 160);
+                });
+            });
+        }
 
         if (prefersReducedMotion()) {
             placeStaticLayout();
         } else {
             prepareDropFromAbove();
+            let dropSettleTimer = null;
             const observer = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
-                    if (entry.isIntersecting && !hasDropped) {
-                        hasDropped = true;
-                        ensureSim();
-                        observer.disconnect();
+                    if (hasDropped) return;
+                    if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                        if (dropSettleTimer) return;
+                        dropSettleTimer = setTimeout(() => {
+                            dropSettleTimer = null;
+                            if (hasDropped || won) return;
+                            if (getBoardVisibilityRatio() < 0.45) return;
+                            hasDropped = true;
+                            board.classList.add('is-started');
+                            observer.disconnect();
+                            ensureSim();
+                            if (!pointerTouchingPage && !activeDrag) {
+                                centerBoardIfNeeded(false);
+                            } else {
+                                const centerOnRelease = () => {
+                                    if (!won && !activeDrag && getBoardVisibilityRatio() >= 0.45) {
+                                        centerBoardIfNeeded(false);
+                                    }
+                                };
+                                window.addEventListener('touchend', centerOnRelease, { once: true, passive: true });
+                                window.addEventListener('touchcancel', centerOnRelease, { once: true, passive: true });
+                            }
+                        }, 150);
+                    } else if (dropSettleTimer) {
+                        clearTimeout(dropSettleTimer);
+                        dropSettleTimer = null;
                     }
                 });
-            }, { threshold: 0.2 });
+            }, { threshold: [0.25, 0.45, 0.65] });
             observer.observe(board);
         }
 
-        // Pointer drag and throw
-        chips.forEach((c) => {
-            let grabOffsetX = 0;
-            let grabOffsetY = 0;
-            let dragBoardLeft = 0;
-            let dragBoardTop = 0;
+        const findGrabbableChip = (clientX, clientY, targetEl, haloPx = 4) => {
+            if (won) return null;
+            if (targetEl && targetEl.closest && targetEl.closest('.skills-controls, .skills-win, button:not(.skill-chip), a')) {
+                return null;
+            }
+            const directEl = targetEl && targetEl.closest ? targetEl.closest('.skill-chip') : null;
+            if (directEl) {
+                const directChip = chips.find((item) => item.el === directEl && !item.scored && !item.scoring && item.y + item.h > 0);
+                if (directChip) return directChip;
+            }
 
-            c.el.addEventListener('pointerdown', (e) => {
-                if (c.scored || c.scoring || won) return;
-                if (e.button !== 0 && e.pointerType === 'mouse') return;
-                e.preventDefault();
-                startTimerIfNeeded();
+            const rect = board.getBoundingClientRect();
+            const bx = clientX - rect.left;
+            const by = clientY - rect.top;
+            let bestChip = null;
+            let bestDist = Infinity;
 
-                c.dragging = true;
-                c.thrownByUser = false;
-                c.hitBackboard = false;
-                c.hitRim = false;
-                hasDropped = true;
-                c.el.classList.add('is-dragging');
-                c.el.setPointerCapture(e.pointerId);
-
-                const boardRect = board.getBoundingClientRect();
-                dragBoardLeft = boardRect.left;
-                dragBoardTop = boardRect.top;
-                grabOffsetX = e.clientX - dragBoardLeft - c.x;
-                grabOffsetY = e.clientY - dragBoardTop - c.y;
-                c.vx = 0;
-                c.vy = 0;
-                c.samples = [{ x: c.x, y: c.y, t: performance.now() }];
-                ensureSim();
-            });
-
-            c.el.addEventListener('pointermove', (e) => {
-                if (!c.dragging) return;
-                const maxX = Math.max(pad, boardW - pad - c.w);
-                const maxY = Math.max(pad, floorLimit - c.h);
-
-                c.x = Math.max(pad, Math.min(maxX, e.clientX - dragBoardLeft - grabOffsetX));
-                c.y = Math.max(pad, Math.min(maxY, e.clientY - dragBoardTop - grabOffsetY));
-                renderChip(c);
-
-                const now = performance.now();
-                c.samples.push({ x: c.x, y: c.y, t: now });
-                while (c.samples.length > 2 && (c.samples.length > 6 || now - c.samples[0].t > 90)) {
-                    c.samples.shift();
-                }
-            });
-
-            const releaseChip = (e) => {
-                if (!c.dragging) return;
-                c.dragging = false;
-                c.thrownByUser = true;
-                c.el.classList.remove('is-dragging');
-                if (c.el.hasPointerCapture(e.pointerId)) {
-                    c.el.releasePointerCapture(e.pointerId);
-                }
-
-                if (prefersReducedMotion()) {
-                    const cx = c.x + c.w / 2;
-                    const cy = c.y + c.h / 2;
-                    if (cx >= hoop.rimLeft && cx <= hoop.bbRight && cy <= hoop.bbBottom + 30) {
-                        scoreChip(c, true);
+            for (let i = chips.length - 1; i >= 0; i--) {
+                const item = chips[i];
+                if (item.scored || item.scoring || item.y + item.h <= 0) continue;
+                if (
+                    bx >= item.x - haloPx &&
+                    bx <= item.x + item.w + haloPx &&
+                    by >= item.y - haloPx &&
+                    by <= item.y + item.h + haloPx
+                ) {
+                    const cx = item.x + item.w / 2;
+                    const cy = item.y + item.h / 2;
+                    const d = Math.hypot(bx - cx, by - cy);
+                    if (d < bestDist) {
+                        bestDist = d;
+                        bestChip = item;
                     }
-                    return;
                 }
+            }
+            return bestChip;
+        };
 
-                if (c.samples.length >= 2) {
-                    const last = c.samples[c.samples.length - 1];
+        const startChipDrag = (c, clientX, clientY, kind, id) => {
+            if (!c || c.scored || c.scoring || won) return;
+            if (activeDrag) endChipDrag(activeDrag.kind === 'touch');
+            startTimerIfNeeded();
+
+            c.dragging = true;
+            c.thrownByUser = false;
+            c.hitBackboard = false;
+            c.hitRim = false;
+            hasDropped = true;
+            board.classList.add('is-started');
+            c.el.classList.add('is-dragging');
+            board.classList.add('is-dragging-chip');
+
+            const boardRect = board.getBoundingClientRect();
+            activeDrag = {
+                chip: c,
+                kind,
+                id,
+                grabOffsetX: clientX - boardRect.left - c.x,
+                grabOffsetY: clientY - boardRect.top - c.y
+            };
+            c.vx = 0;
+            c.vy = 0;
+            c.samples = [{ x: c.x, y: c.y, t: performance.now() }];
+            ensureSim();
+        };
+
+        const moveChipDrag = (clientX, clientY) => {
+            if (!activeDrag) return;
+            const c = activeDrag.chip;
+            if (!c.dragging) return;
+            const boardRect = board.getBoundingClientRect();
+            const maxX = Math.max(pad, boardW - pad - c.w);
+            const maxY = Math.max(pad, floorLimit - c.h);
+
+            c.x = Math.max(pad, Math.min(maxX, clientX - boardRect.left - activeDrag.grabOffsetX));
+            c.y = Math.max(pad, Math.min(maxY, clientY - boardRect.top - activeDrag.grabOffsetY));
+            renderChip(c);
+
+            const now = performance.now();
+            c.samples.push({ x: c.x, y: c.y, t: now });
+            while (c.samples.length > 2 && (c.samples.length > 6 || now - c.samples[0].t > 75)) {
+                c.samples.shift();
+            }
+        };
+
+        const endChipDrag = (isTouch) => {
+            if (!activeDrag) return;
+            const c = activeDrag.chip;
+            activeDrag = null;
+            board.classList.remove('is-dragging-chip');
+            if (!c.dragging) return;
+
+            c.dragging = false;
+            c.thrownByUser = true;
+            c.el.classList.remove('is-dragging');
+
+            if (prefersReducedMotion()) {
+                const cx = c.x + c.w / 2;
+                const cy = c.y + c.h / 2;
+                if (cx >= hoop.rimLeft && cx <= hoop.bbRight && cy <= hoop.bbBottom + 30) {
+                    scoreChip(c, true);
+                }
+                return;
+            }
+
+            const now = performance.now();
+            if (c.samples.length >= 2) {
+                const last = c.samples[c.samples.length - 1];
+                if (now - last.t > 45) {
+                    c.vx = 0;
+                    c.vy = 0;
+                } else {
                     const first = c.samples[0];
-                    const dt = Math.max(16, last.t - first.t);
+                    const dt = Math.max(12, last.t - first.t);
+                    const touchBoost = isTouch ? 1.12 : 1;
                     // Convert px/ms into px/frame (~16.67ms), capped for control
-                    const rawVx = ((last.x - first.x) / dt) * 16.67;
-                    const rawVy = ((last.y - first.y) / dt) * 16.67;
+                    const rawVx = ((last.x - first.x) / dt) * 16.67 * touchBoost;
+                    const rawVy = ((last.y - first.y) / dt) * 16.67 * touchBoost;
                     c.vx = Math.max(-26, Math.min(26, rawVx));
                     c.vy = Math.max(-26, Math.min(26, rawVy));
                 }
-                c.prevCy = c.y + c.h / 2;
-                ensureSim();
-            };
+            }
+            c.prevCy = c.y + c.h / 2;
+            ensureSim();
+            if (!hasCenteredOnStart) {
+                centerBoardIfNeeded(false);
+            }
+        };
 
-            c.el.addEventListener('pointerup', releaseChip);
-            c.el.addEventListener('pointercancel', releaseChip);
+        const findTouchById = (touchList, id) => {
+            if (!touchList) return null;
+            for (let i = 0; i < touchList.length; i++) {
+                if (touchList[i].identifier === id) return touchList[i];
+            }
+            return null;
+        };
 
-            // Keyboard toss aimed toward the hoop
+        // Lock touch scrolling inside the active game board and handle chip touch drag
+        board.addEventListener('touchstart', (e) => {
+            if (won) return;
+            if (e.target && e.target.closest && e.target.closest('.skills-controls, button:not(.skill-chip), a')) {
+                return;
+            }
+            if (activeDrag && activeDrag.kind === 'touch') {
+                e.preventDefault();
+                return;
+            }
+            const touch = e.changedTouches[0];
+            if (!touch) return;
+            const chip = findGrabbableChip(touch.clientX, touch.clientY, e.target, 12);
+            if (hasDropped || chip) {
+                e.preventDefault();
+            }
+            if (!chip) return;
+            startChipDrag(chip, touch.clientX, touch.clientY, 'touch', touch.identifier);
+        }, { passive: false });
+
+        board.addEventListener('touchmove', (e) => {
+            if (!won && hasDropped && !(e.target && e.target.closest && e.target.closest('.skills-controls'))) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!activeDrag || activeDrag.kind !== 'touch') return;
+            const touch = findTouchById(e.changedTouches, activeDrag.id) || findTouchById(e.touches, activeDrag.id);
+            if (!touch) return;
+            e.preventDefault();
+            moveChipDrag(touch.clientX, touch.clientY);
+        }, { passive: false });
+
+        window.addEventListener('touchend', (e) => {
+            if (!activeDrag || activeDrag.kind !== 'touch') return;
+            const touch = findTouchById(e.changedTouches, activeDrag.id);
+            if (!touch) return;
+            e.preventDefault();
+            endChipDrag(true);
+        }, { passive: false });
+
+        window.addEventListener('touchcancel', (e) => {
+            if (!activeDrag || activeDrag.kind !== 'touch') return;
+            const touch = findTouchById(e.changedTouches, activeDrag.id);
+            if (!touch) return;
+            endChipDrag(true);
+        });
+
+        // Mouse & pen pointer drag
+        const hasNativeTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+        board.addEventListener('pointerdown', (e) => {
+            if (won) return;
+            if (e.pointerType === 'touch' && hasNativeTouch) return;
+            if (e.button !== 0 && e.pointerType === 'mouse') return;
+            const chip = findGrabbableChip(e.clientX, e.clientY, e.target, 8);
+            if (!chip) return;
+            e.preventDefault();
+            startChipDrag(chip, e.clientX, e.clientY, 'pointer', e.pointerId);
+            if (board.setPointerCapture) {
+                try {
+                    board.setPointerCapture(e.pointerId);
+                } catch (_) {
+                    // Ignore if browser rejects capture on synthetic events
+                }
+            }
+        });
+
+        window.addEventListener('pointermove', (e) => {
+            if (!activeDrag || activeDrag.kind !== 'pointer' || e.pointerId !== activeDrag.id) return;
+            moveChipDrag(e.clientX, e.clientY);
+        });
+
+        const handlePointerRelease = (e) => {
+            if (!activeDrag || activeDrag.kind !== 'pointer' || e.pointerId !== activeDrag.id) return;
+            if (board.hasPointerCapture && board.hasPointerCapture(e.pointerId)) {
+                try {
+                    board.releasePointerCapture(e.pointerId);
+                } catch (_) {
+                    // Ignore
+                }
+            }
+            endChipDrag(e.pointerType === 'touch');
+        };
+
+        window.addEventListener('pointerup', handlePointerRelease);
+        window.addEventListener('pointercancel', handlePointerRelease);
+
+        // Keyboard toss aimed toward the hoop
+        chips.forEach((c) => {
             c.el.addEventListener('keydown', (e) => {
                 if (c.scored || c.scoring || won) return;
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -1749,13 +2013,15 @@
 
         window.addEventListener('resize', () => {
             const prevW = boardW;
+            measureSizes();
             if (prefersReducedMotion() || !hasDropped) {
                 if (prefersReducedMotion()) placeStaticLayout();
-                else prepareDropFromAbove();
+                else if (Math.abs(boardW - prevW) > 1) prepareDropFromAbove();
                 return;
             }
-            measureSizes();
-            const scaleX = prevW > pad * 2 ? (boardW - pad * 2) / (prevW - pad * 2) : 1;
+            const scaleX = Math.abs(boardW - prevW) > 1 && prevW > pad * 2
+                ? (boardW - pad * 2) / (prevW - pad * 2)
+                : 1;
             chips.forEach((c) => {
                 if (c.scored || c.scoring) return;
                 c.x = Math.max(pad, Math.min(boardW - pad - c.w, c.x * scaleX));
@@ -1778,33 +2044,289 @@
     }
 
     /* ================================================================
-       6. ABOUT VISITOR LOCAL TIME & GREETING
+       6. ABOUT MINI TERMINAL + THERMAL POS RECEIPT PRINTER & FX
        ================================================================ */
-    function initVisitorClock() {
-        const greetingEl = document.getElementById('visitor-greeting');
-        const clockEl = document.getElementById('visitor-clock');
-        if (!greetingEl || !clockEl) return;
+    function initMiniTerminal() {
+        const btn = document.getElementById('term-card');
+        const cmdEl = document.getElementById('term-cmd');
+        const outEl = document.getElementById('term-out');
+        const badgeEl = document.getElementById('term-badge');
+        const trayEl = document.getElementById('term-receipt-tray');
+        const receiptBtn = document.getElementById('term-receipt');
+        const receiptScoreEl = document.getElementById('receipt-score');
+        const receiptTimeEl = document.getElementById('receipt-time');
+        const factsCardEl = document.getElementById('facts-card');
+        const stampEl = document.getElementById('facts-stamp');
+        if (!btn || !cmdEl || !outEl || !badgeEl) return;
 
-        const update = () => {
-            const now = new Date();
-            const hour = now.getHours();
-            let greeting = 'Good evening';
-            if (hour >= 5 && hour < 12) greeting = 'Good morning';
-            else if (hour >= 12 && hour < 17) greeting = 'Good afternoon';
-            else if (hour >= 17 && hour < 22) greeting = 'Good evening';
-            else greeting = 'Burning the midnight oil';
+        let busy = false;
+        let receiptOpen = false;
+        let tearing = false;
+        let cmdIndex = 0;
+        let typingTimer = null;
+        let tearTimer = null;
+        const fxTimers = [];
 
-            const formattedTime = now.toLocaleTimeString([], {
-                hour: 'numeric',
-                minute: '2-digit'
-            });
-
-            greetingEl.textContent = `${greeting} — ${formattedTime}`;
-            clockEl.textContent = 'Your local time right now';
+        const clearFxTimers = () => {
+            while (fxTimers.length) {
+                clearTimeout(fxTimers.pop());
+            }
+            btn.classList.remove('is-printing', 'is-flash-ok');
+            if (factsCardEl) factsCardEl.classList.remove('is-recoiling');
         };
 
-        update();
-        setInterval(update, 15000);
+        const setOutputText = (text, toneClass) => {
+            outEl.classList.remove('is-ok', 'is-accent');
+            if (toneClass) outEl.classList.add(toneClass);
+            outEl.textContent = text;
+        };
+
+        const populateReceiptMeta = () => {
+            const liveScore = document.getElementById('skills-score');
+            if (receiptScoreEl && liveScore) {
+                receiptScoreEl.textContent = liveScore.textContent.trim();
+            }
+            if (receiptTimeEl) {
+                receiptTimeEl.textContent = new Date().toLocaleTimeString([], {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+            }
+        };
+
+        const openReceipt = () => {
+            if (!trayEl || !receiptBtn) return;
+            if (tearTimer) {
+                clearTimeout(tearTimer);
+                tearTimer = null;
+            }
+            populateReceiptMeta();
+            tearing = false;
+            receiptOpen = true;
+            trayEl.classList.remove('is-tearing');
+            trayEl.classList.add('is-open');
+            trayEl.setAttribute('aria-hidden', 'false');
+            receiptBtn.tabIndex = 0;
+            btn.classList.add('is-running');
+            btn.setAttribute('aria-pressed', 'true');
+            badgeEl.textContent = 'tear ✂';
+
+            if (!prefersReducedMotion()) {
+                btn.classList.remove('is-printing');
+                void btn.offsetWidth;
+                btn.classList.add('is-printing');
+                fxTimers.push(setTimeout(() => btn.classList.remove('is-printing'), 600));
+            }
+        };
+
+        const tearReceipt = () => {
+            if (!trayEl || !receiptBtn || !receiptOpen || tearing) return;
+            tearing = true;
+            receiptOpen = false;
+            btn.classList.remove('is-running');
+            btn.setAttribute('aria-pressed', 'false');
+            badgeEl.textContent = 'run ▸';
+            setOutputText('✂ Receipt torn off · tap for next', '');
+
+            if (prefersReducedMotion()) {
+                tearing = false;
+                trayEl.classList.remove('is-open', 'is-tearing');
+                trayEl.setAttribute('aria-hidden', 'true');
+                receiptBtn.tabIndex = -1;
+                return;
+            }
+
+            trayEl.classList.add('is-tearing');
+            tearTimer = setTimeout(() => {
+                tearTimer = null;
+                tearing = false;
+                trayEl.classList.remove('is-open', 'is-tearing');
+                trayEl.setAttribute('aria-hidden', 'true');
+                receiptBtn.tabIndex = -1;
+            }, 340);
+        };
+
+        const renderStackTags = () => {
+            outEl.classList.remove('is-ok', 'is-accent');
+            outEl.textContent = '';
+            const wrap = document.createElement('span');
+            wrap.className = 'term-stack-tags';
+            const tags = [
+                { label: 'Desktop', cls: '' },
+                { label: 'Flutter', cls: 'term-tag--accent' },
+                { label: 'Web & SQL', cls: 'term-tag--ok' }
+            ];
+            tags.forEach((tag, idx) => {
+                const span = document.createElement('span');
+                span.className = `term-tag ${tag.cls}`.trim();
+                span.style.setProperty('--tag-i', String(idx));
+                span.textContent = tag.label;
+                wrap.appendChild(span);
+            });
+            outEl.appendChild(wrap);
+        };
+
+        const runPingSequence = () => {
+            if (prefersReducedMotion()) {
+                setOutputText('→ 64 bytes: 0.4ms · 0% packet loss', 'is-ok');
+                return;
+            }
+            busy = true;
+            outEl.classList.remove('is-accent');
+            outEl.classList.add('is-ok');
+            outEl.textContent = '';
+
+            const row = document.createElement('span');
+            row.className = 'term-ping-row';
+            const bars = document.createElement('span');
+            bars.className = 'term-ping-bars';
+            for (let i = 0; i < 4; i++) {
+                const b = document.createElement('span');
+                b.style.setProperty('--bar-i', String(i));
+                bars.appendChild(b);
+            }
+            const label = document.createElement('span');
+            label.textContent = 'seq=1 time=0.4ms';
+            row.appendChild(bars);
+            row.appendChild(label);
+            outEl.appendChild(row);
+
+            fxTimers.push(setTimeout(() => { label.textContent = 'seq=2 time=0.3ms'; }, 240));
+            fxTimers.push(setTimeout(() => { label.textContent = 'seq=3 time=0.5ms'; }, 480));
+            fxTimers.push(setTimeout(() => {
+                busy = false;
+                setOutputText('✓ 0% loss · caffeinated & shipping', 'is-ok');
+            }, 780));
+        };
+
+        const runStampSlam = () => {
+            if (stampEl) {
+                stampEl.classList.remove('is-stamped');
+                void stampEl.offsetWidth;
+                stampEl.classList.add('is-stamped');
+            }
+            if (factsCardEl && !prefersReducedMotion()) {
+                factsCardEl.classList.remove('is-recoiling');
+                void factsCardEl.offsetWidth;
+                factsCardEl.classList.add('is-recoiling');
+                fxTimers.push(setTimeout(() => factsCardEl.classList.remove('is-recoiling'), 300));
+            }
+            setOutputText('✓ Card stamped [SHIPPED ✓]', 'is-accent');
+        };
+
+        const runBuildCheckSpinner = () => {
+            if (prefersReducedMotion()) {
+                setOutputText('✓ All systems nominal · 0 excuses', 'is-ok');
+                return;
+            }
+            busy = true;
+            const frames = ['⠋', '⠙', '⠹', '⠸', '⠼', '⠴', '⠦', '⠧'];
+            let step = 0;
+            const spin = () => {
+                if (step < frames.length) {
+                    setOutputText(`${frames[step]} Verifying 11 modules…`, 'is-accent');
+                    step += 1;
+                    fxTimers.push(setTimeout(spin, 60));
+                } else {
+                    busy = false;
+                    setOutputText('✓ All systems nominal · 0 excuses', 'is-ok');
+                    btn.classList.add('is-flash-ok');
+                    fxTimers.push(setTimeout(() => btn.classList.remove('is-flash-ok'), 520));
+                }
+            };
+            spin();
+        };
+
+        const commands = [
+            {
+                cmd: 'print --receipt',
+                execText: 'Feeding paper…',
+                run: () => {
+                    setOutputText('✓ Fed thermal slip · tap to tear off', 'is-ok');
+                    openReceipt();
+                }
+            },
+            {
+                cmd: 'whoami --stack',
+                execText: 'Loading stack…',
+                run: () => {
+                    if (prefersReducedMotion()) {
+                        renderStackTags();
+                        return;
+                    }
+                    busy = true;
+                    setOutputText('[████░░░░░░] 40%', 'is-accent');
+                    fxTimers.push(setTimeout(() => setOutputText('[████████░░] 80%', 'is-accent'), 120));
+                    fxTimers.push(setTimeout(() => {
+                        busy = false;
+                        renderStackTags();
+                    }, 260));
+                }
+            },
+            {
+                cmd: 'ping coffee.local',
+                execText: 'Resolving coffee.local…',
+                run: runPingSequence
+            },
+            {
+                cmd: 'stamp --ok',
+                execText: 'Inking seal…',
+                run: runStampSlam
+            },
+            {
+                cmd: 'build --check',
+                execText: 'Starting check…',
+                run: () => {
+                    if (stampEl) stampEl.classList.remove('is-stamped');
+                    runBuildCheckSpinner();
+                }
+            }
+        ];
+
+        const typeCommand = (item) => {
+            clearFxTimers();
+            if (typingTimer) {
+                clearInterval(typingTimer);
+                typingTimer = null;
+            }
+
+            if (prefersReducedMotion()) {
+                cmdEl.textContent = item.cmd;
+                item.run();
+                return;
+            }
+
+            busy = true;
+            cmdEl.textContent = '';
+            setOutputText(item.execText, '');
+            let pos = 0;
+
+            typingTimer = setInterval(() => {
+                pos += 1;
+                cmdEl.textContent = item.cmd.slice(0, pos);
+                if (pos >= item.cmd.length) {
+                    clearInterval(typingTimer);
+                    typingTimer = null;
+                    busy = false;
+                    item.run();
+                }
+            }, 24);
+        };
+
+        btn.addEventListener('click', () => {
+            if (busy || tearing) return;
+            if (receiptOpen) {
+                tearReceipt();
+                return;
+            }
+            const item = commands[cmdIndex % commands.length];
+            cmdIndex = (cmdIndex + 1) % commands.length;
+            typeCommand(item);
+        });
+
+        if (receiptBtn) {
+            receiptBtn.addEventListener('click', tearReceipt);
+        }
     }
 
     /* ================================================================
@@ -2707,7 +3229,7 @@
         initTvFocusRing();
         initScrollThemes();
         initSkillChips();
-        initVisitorClock();
+        initMiniTerminal();
         initEmailScramble();
         initContactForm();
         initCustomCursor();

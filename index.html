@@ -554,11 +554,65 @@
                     </div>
 
                     <div class="skills-win" id="skills-win" hidden aria-live="polite">
-                        <div class="skills-win-card">
-                            <span class="skills-win-badge">11 / 11 Cleared</span>
-                            <h3 class="skills-win-title">Toolbox Full!</h3>
-                            <p class="skills-win-meta" id="skills-win-meta">Time: 0.0s</p>
-                            <button type="button" class="pill-btn pill-btn--cobalt skills-play-again" id="skills-play-again">Play again</button>
+                        <div class="win-rack-bar">
+                            <div class="win-rack-status">
+                                <span class="win-rack-badge">11 / 11</span>
+                                <span class="win-rack-title">Toolbox Locked In</span>
+                            </div>
+                            <div class="win-rack-actions">
+                                <span class="win-time-pill" id="skills-win-time" aria-label="Current run time">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
+                                    <span id="skills-win-time-val">0.0s</span>
+                                </span>
+                                <span class="win-best-note" id="skills-win-best"></span>
+                                <button type="button" class="win-replay-btn" id="skills-play-again" aria-label="Replay game">
+                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                                    <span>Replay</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="win-rack-grid">
+                            <div class="rack-bay rack-bay--apps" style="--bay-i: 0;">
+                                <div class="rack-bay-head">
+                                    <span class="rack-bay-code">01</span>
+                                    <span class="rack-bay-name">Interfaces &amp; Apps</span>
+                                    <span class="rack-bay-dots" aria-hidden="true"><span></span><span></span></span>
+                                </div>
+                                <div class="rack-tiles">
+                                    <button type="button" class="rack-tile" data-tone="paper" style="--tile-i: 0;"><span class="rack-tile-pin" aria-hidden="true"></span><span>JavaScript</span></button>
+                                    <button type="button" class="rack-tile" data-tone="cobalt" style="--tile-i: 1;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Flutter</span></button>
+                                    <button type="button" class="rack-tile" data-tone="sand" style="--tile-i: 2;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Dart</span></button>
+                                    <button type="button" class="rack-tile" data-tone="paper" style="--tile-i: 3;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Tizen OS</span></button>
+                                </div>
+                            </div>
+
+                            <div class="rack-bay rack-bay--core" style="--bay-i: 1;">
+                                <div class="rack-bay-head">
+                                    <span class="rack-bay-code">02</span>
+                                    <span class="rack-bay-name">Backend &amp; Data</span>
+                                    <span class="rack-bay-dots" aria-hidden="true"><span></span><span></span></span>
+                                </div>
+                                <div class="rack-tiles">
+                                    <button type="button" class="rack-tile" data-tone="yellow" style="--tile-i: 4;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Node.js</span></button>
+                                    <button type="button" class="rack-tile" data-tone="cobalt" style="--tile-i: 5;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Java</span></button>
+                                    <button type="button" class="rack-tile" data-tone="paper" style="--tile-i: 6;"><span class="rack-tile-pin" aria-hidden="true"></span><span>SQL</span></button>
+                                    <button type="button" class="rack-tile" data-tone="yellow" style="--tile-i: 7;"><span class="rack-tile-pin" aria-hidden="true"></span><span>SQLite</span></button>
+                                </div>
+                            </div>
+
+                            <div class="rack-bay rack-bay--craft" style="--bay-i: 2;">
+                                <div class="rack-bay-head">
+                                    <span class="rack-bay-code">03</span>
+                                    <span class="rack-bay-name">Engineering Craft</span>
+                                    <span class="rack-bay-dots" aria-hidden="true"><span></span><span></span></span>
+                                </div>
+                                <div class="rack-tiles rack-tiles--three">
+                                    <button type="button" class="rack-tile" data-tone="sand" style="--tile-i: 8;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Git &amp; GitHub</span></button>
+                                    <button type="button" class="rack-tile" data-tone="sand" style="--tile-i: 9;"><span class="rack-tile-pin" aria-hidden="true"></span><span>Refactoring</span></button>
+                                    <button type="button" class="rack-tile" data-tone="yellow" style="--tile-i: 10;"><span class="rack-tile-pin" aria-hidden="true"></span><span>System analysis</span></button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -580,7 +634,8 @@
                             way.</p>
                     </div>
 
-                    <aside class="facts-card" aria-label="Quick facts">
+                    <aside class="facts-card" id="facts-card" aria-label="Quick facts">
+                        <span class="facts-stamp" id="facts-stamp" aria-hidden="true">SHIPPED ✓</span>
                         <ul class="facts-list">
                             <li class="fact-item">
                                 <span class="fact-value">3+ years coding</span>
@@ -590,9 +645,43 @@
                                 <span class="fact-value">10+ projects</span>
                                 <span class="fact-label">Built for daily retail, mobile, and web workflows</span>
                             </li>
-                            <li class="fact-item fact-time">
-                                <span class="fact-value" id="visitor-greeting">Hello — local time</span>
-                                <span class="fact-label" id="visitor-clock">Checking your clock...</span>
+                            <li class="fact-item fact-term">
+                                <button type="button" class="term-card" id="term-card" aria-pressed="false"
+                                    aria-label="Interactive mini terminal. Click to run commands or print a summary receipt.">
+                                    <span class="term-bar" aria-hidden="true">
+                                        <span class="term-dots">
+                                            <span></span><span></span><span></span>
+                                        </span>
+                                        <span class="term-title">omar@dev: ~/portfolio</span>
+                                        <span class="term-run-badge" id="term-badge">run ▸</span>
+                                    </span>
+                                    <span class="term-body">
+                                        <span class="term-line">
+                                            <span class="term-prompt">~$</span>
+                                            <span class="term-cmd" id="term-cmd">build --check</span><span class="term-cursor" aria-hidden="true"></span>
+                                        </span>
+                                        <span class="term-out is-ok" id="term-out">✓ All systems nominal · 0 excuses</span>
+                                    </span>
+                                    <span class="term-slot" aria-hidden="true"></span>
+                                </button>
+
+                                <div class="term-receipt-tray" id="term-receipt-tray" aria-hidden="true">
+                                    <button type="button" class="term-receipt" id="term-receipt" tabindex="-1"
+                                        aria-label="Tear off printed summary receipt">
+                                        <span class="receipt-head" style="--line-i: 0;">OMAR KHATEEB · POS #01</span>
+                                        <span class="receipt-rule" aria-hidden="true"></span>
+                                        <span class="receipt-row" style="--line-i: 1;"><span>1× CLEAN CODE</span><span>0 BUGS*</span></span>
+                                        <span class="receipt-row" style="--line-i: 2;"><span>1× SQLITE SCHEMA</span><span>FAST</span></span>
+                                        <span class="receipt-row" style="--line-i: 3;"><span>1× UI BLOAT</span><span>0.00%</span></span>
+                                        <span class="receipt-rule" aria-hidden="true"></span>
+                                        <span class="receipt-row receipt-row--meta" style="--line-i: 4;"><span>HOOP SCORE</span><span id="receipt-score">0 / 11</span></span>
+                                        <span class="receipt-row receipt-row--meta" style="--line-i: 5;"><span>PRINTED AT</span><span id="receipt-time">--:--</span></span>
+                                        <span class="receipt-rule" aria-hidden="true"></span>
+                                        <span class="receipt-total" style="--line-i: 6;"><span>STATUS</span><span>READY TO SHIP</span></span>
+                                        <span class="receipt-barcode" aria-hidden="true"></span>
+                                        <span class="receipt-foot" style="--line-i: 7;">TAP RECEIPT TO TEAR OFF ✂</span>
+                                    </button>
+                                </div>
                             </li>
                         </ul>
                     </aside>
@@ -745,6 +834,7 @@
     </div>
 
     <script src="script.js"></script>
+    <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0b9b44bfa338419194d7be4cbf05086e"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 
 </html>
